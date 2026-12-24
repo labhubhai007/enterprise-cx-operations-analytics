@@ -9,7 +9,7 @@ Contact center leaders face rising Q4 ticket volumes, SLA compliance drops, and 
 * **NOW WHAT:**
   1. **Self-Service Deflection:** Deploy automated WhatsApp/Live Chat flows for routine `Billing & Payments` inquiries.
   2. **Targeted Coaching & Knowledge Base:** Upskill `Technical Support` agents to raise First Contact Resolution (FCR) from `63.5%` toward `80%+`.
-  3. **Proactive Workforce Planning:** Pre-approve **7 seasonal hires** ahead of Q4 peak demand based on hiring/onboarding lead times.
+  3. **Proactive Workforce Planning:** Pre-approve **3 seasonal hires** ahead of Q4 peak demand based on hiring/onboarding lead times.
 
 ---
 
