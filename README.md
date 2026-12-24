@@ -4,12 +4,12 @@
 Contact center leaders face rising Q4 ticket volumes, SLA compliance drops, and escalating support costs across multi-hub operations. This end-to-end analytics solution processes **50,150 raw ticket records** across **5 relational tables** in **PostgreSQL**, cleans real-world data anomalies, models a **6-table Star Schema** in **Power BI**, and delivers an interactive **Executive Command Center** and **Workforce What-If Simulator**.
 
 ### Key Findings (`What -> So What -> Now What`)
-* **WHAT:** Across **50,000 clean tickets** (`2025–2026`), overall SLA compliance is **51.62%** (`$327.09K` total support cost), with **Technical Support** (`34.48%` SLA, `63.53%` FCR, `11.19` min AHT) and **Billing & Payments** (`38.23%` SLA, `15,032` tickets) driving the majority of SLA breaches.
-* **SO WHAT:** Breached SLAs reduce Customer Satisfaction by **0.62 stars** (`4.27` vs. `3.65`), and a **+20% Q4 seasonal volume surge** creates a **3-agent monthly capacity shortfall**.
+* **WHAT:** Across **50,000 clean tickets** (`2025–2026`), overall SLA compliance is **51.62%** vs. the `80%` target (`$327.09K` total support cost), driven by **Technical Support** (`34.48%` SLA, `63.53%` FCR, `11.19` min AHT), **VIP Escalations** (`37.84%` SLA), and **Billing & Payments** (`38.23%` SLA, `15,032` tickets).
+* **SO WHAT:** SLA-breached tickets average **0.62 stars lower CSAT** (`3.65` vs. `4.27`), and a **+20% volume scenario** requires **3 FTEs per queue** (modeled at `112` net productive hours/FTE after `30%` contact center shrinkage).
 * **NOW WHAT:**
-  1. **Self-Service Deflection:** Deploy automated WhatsApp/Live Chat flows for routine `Billing & Payments` inquiries.
-  2. **Targeted Coaching & Knowledge Base:** Upskill `Technical Support` agents to raise First Contact Resolution (FCR) from `63.5%` toward `80%+`.
-  3. **Proactive Workforce Planning:** Pre-approve **3 seasonal hires** ahead of Q4 peak demand based on hiring/onboarding lead times.
+  1. **Self-Service Deflection:** Deploy automated WhatsApp/Live Chat flows to deflect routine `Billing & Payments` inquiries.
+  2. **Routing & Triage Rebalancing:** Redesign escalation routing and queue triage workflows in `Technical Support` and `VIP Escalations` to lift SLA compliance.
+  3. **Workload-Aligned Staffing:** Align shift rosters to workload hours (`tickets × AHT ÷ productive hours`) ahead of seasonal peaks.
 
 ---
 
