@@ -1,10 +1,15 @@
 ﻿# Enterprise CX & Contact Center Operations Analytics (PostgreSQL + Power BI)
 
 ## Executive Summary & Business Problem
-Contact center leaders face rising Q4 ticket volumes, SLA compliance drops, and escalating support costs across multi-hub operations. This end-to-end analytics solution processes **50,150 raw ticket records** across **5 relational tables** in **PostgreSQL**, cleans "synthetic dataset with injected anomalies (duplicates, nulls and invalid values)",  models a **6-table Star Schema** in **Power BI**, and delivers an interactive **Executive Command Center** and **Workforce What-If Simulator**.
+Contact center leaders face rising Q4 ticket volumes, SLA compliance drops, and escalating support costs across multi-hub operations. This end-to-end analytics project uses a **synthetic dataset** (generated with `generate_cx_capstone.py`) of **50,150 raw ticket records** across **5 relational tables in PostgreSQL**. It cleans injected data anomalies, models a **6-table star schema** in Power BI (one fact table, four dimension tables and a Calendar table), and delivers an interactive **Executive Command Center** and **Workforce What-If Simulator**.
 
-Data cleaning" section: 150 duplicate tickets removed, a count of missing resolution times imputed with the queue average (and why), and channel codes standardised for case and whitespace
+## Data Cleaning (SQL view: `vw_tickets_clean`)
 
+- **Duplicates:** 150 duplicate ticket records removed, keeping one row per `ticket_id` (`ROW_NUMBER()`).
+- **Missing resolution times:** [X] tickets had no resolution time; these were filled with the average resolution time of their queue. [One line on why, and the effect: these tickets can pass or fail SLA based on the queue average.]
+- **Channel codes:** standardised for case and extra whitespace (`UPPER(TRIM(channel_id))`).
+- **SLA status:** a ticket is "Met" when its resolution time is at or below the queue's SLA target (`sla_target_mins`), otherwise "Breached".
+- 
 ### Key Findings (`What -> So What -> Now What`)
 * **WHAT:** Across **50,000 clean tickets** (`2025–2026`), overall SLA compliance is **51.62%** vs. the `80%` target (`$327.09K` total support cost), driven by **Technical Support** (`34.48%` SLA, `63.53%` FCR, `11.19` min AHT), **VIP Escalations** (`37.84%` SLA), and **Billing & Payments** (`38.23%` SLA, `15,032` tickets).
 * **SO WHAT:** SLA-breached tickets average **0.62 stars lower CSAT** (`3.65` vs. `4.27`), and a **+20% volume scenario** requires **3 FTEs in Total** (modeled at `112` net productive hours/FTE after `30%` contact center shrinkage).
