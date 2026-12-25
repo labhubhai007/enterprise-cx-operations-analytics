@@ -9,7 +9,7 @@ Contact center leaders face rising Q4 ticket volumes, SLA compliance drops, and 
 - **Missing resolution times:** [X] tickets had no resolution time; these were filled with the average resolution time of their queue. [One line on why, and the effect: these tickets can pass or fail SLA based on the queue average.]
 - **Channel codes:** standardised for case and extra whitespace (`UPPER(TRIM(channel_id))`).
 - **SLA status:** a ticket is "Met" when its resolution time is at or below the queue's SLA target (`sla_target_mins`), otherwise "Breached".
-- 
+  
 ### Key Findings (`What -> So What -> Now What`)
 * **WHAT:** Across **50,000 clean tickets** (`2025–2026`), overall SLA compliance is **51.62%** vs. the `80%` target (`$327.09K` total support cost), driven by **Technical Support** (`34.48%` SLA, `63.53%` FCR, `11.19` min AHT), **VIP Escalations** (`37.84%` SLA), and **Billing & Payments** (`38.23%` SLA, `15,032` tickets).
 * **SO WHAT:** SLA-breached tickets average **0.62 stars lower CSAT** (`3.65` vs. `4.27`), and a **+20% volume scenario** requires **3 FTEs in Total** (modeled at `112` net productive hours/FTE after `30%` contact center shrinkage).
