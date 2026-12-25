@@ -6,9 +6,17 @@ Contact center leaders face rising Q4 ticket volumes, SLA compliance drops, and 
 ## Data Cleaning (SQL view: `vw_tickets_clean`)
 
 - **Duplicates:** 150 duplicate ticket records removed, keeping one row per `ticket_id` (`ROW_NUMBER()`).
-- **Missing resolution times:** [X] tickets had no resolution time; these were filled with the average resolution time of their queue. [One line on why, and the effect: these tickets can pass or fail SLA based on the queue average.]
+-  **Missing resolution times:** 80 raw records (about 0.16%) had no resolution time. These were filled with the average resolution time of their queue so they could be included in the analysis. Because the share is so small, the effect on SLA compliance is negligible.
 - **Channel codes:** standardised for case and extra whitespace (`UPPER(TRIM(channel_id))`).
 - **SLA status:** a ticket is "Met" when its resolution time is at or below the queue's SLA target (`sla_target_mins`), otherwise "Breached".
+
+## Limitations & Notes
+
+- The dataset is synthetic, generated with `generate_cx_capstone.py`; findings illustrate the analysis method, not a real operation.
+- Refunds & Disputes shows 100% SLA because its target is 60 minutes and its slowest ticket took 58.8 minutes. SLA targets differ by queue (10 to 60 minutes), so queues are not directly comparable.
+- Technical Support is the only queue whose average resolution time (34.0 min) exceeds its target (30 min).
+- The 6-month forecast is illustrative; the history covers about two years and includes one large volume spike.
+- The capacity model is a simplified workload calculation (tickets × AHT ÷ 112 productive hours per FTE, after 30% shrinkage), not a full workforce-management model.
   
 ### Key Findings (`What -> So What -> Now What`)
 * **WHAT:** Across **50,000 clean tickets** (`2025–2026`), overall SLA compliance is **51.62%** vs. the `80%` target (`$327.09K` total support cost), driven by **Technical Support** (`34.48%` SLA, `63.53%` FCR, `11.19` min AHT), **VIP Escalations** (`37.84%` SLA), and **Billing & Payments** (`38.23%` SLA, `15,032` tickets).
